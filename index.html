@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasileirão Feminino</title>
+<meta name="description" content="Painel do Brasileirão Feminino A1 de 2016 a 2026: campeões, classificação, tabela geral, artilheiras e o quanto a liga é desigual em comparação com a Série A masculina.">
+<meta name="claude:search" content="Brasileirão Feminino A1 2016 a 2026: campeões e finais, classificação por temporada, tabela geral histórica, artilheiras por temporada e históricas com jogos e minutos, gols por jogo, vantagem do mandante, goleadas e equilíbrio da liga em comparação com a Série A masculina. Dados da API-Football.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1210;--surface:#141d1a;--line:#26332e;--fg:#eaf1ee;--muted:#9bada6;--accent:#43c493;--hot:#ff8f6b;--warn:#f2c14e;--away:#6ea8ff;
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding-top:18px}
+.topo a{color:var(--muted);text-decoration:none}
+header h1{font-size:clamp(34px,5vw,52px);max-width:26ch;margin-top:18px}
+header p,.intro{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:22px}
+.kpis b{display:block;font:700 44px/1 var(--display)}
+.kpis span{font-size:14px;color:var(--muted);max-width:28ch;display:block}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
+@media(max-width:900px){.duas{grid-template-columns:minmax(0,1fr)}}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.painel h3{font-size:24px}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px var(--body);fill:var(--muted)}
+.barras{display:grid;gap:3px;margin-top:16px}
+.br{display:grid;grid-template-columns:250px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;padding:2px 0}
+.br .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .n small{color:var(--muted)}
+.br.br-br .n{color:var(--accent);font-weight:600}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.trilho{position:relative;height:18px}
+.trilho .bar{position:absolute;top:3px;height:12px;border-radius:3px}
+.trilho .ci{position:absolute;top:8px;height:2px;background:var(--fg);opacity:.5}
+.trilho .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--fg);opacity:.45}
+.eixo{display:grid;grid-template-columns:250px minmax(0,1fr) 56px;gap:10px;font-size:12px;color:var(--muted)}
+.eixo div{display:flex;justify-content:space-between}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px;align-items:center}
+.filtros select,.filtros input{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:14px var(--body)}
+.filtros input{width:200px}
+.contagem{font-size:14px;color:var(--muted);margin-left:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px var(--body);color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.e,td.e{text-align:left}
+td small{color:var(--muted)}
+tr.br-br td{background:rgba(67,196,147,.07)}
+.mais{margin-top:12px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 14px;font:14px var(--body);cursor:pointer}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--fg)}
+.pill.ok{background:rgba(67,196,147,.2);color:var(--accent)}.pill.ruim{background:rgba(255,143,107,.18);color:var(--hot)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:1100px){.tres{grid-template-columns:minmax(0,1fr)}}
+.lista{font-size:14px}.lista td{padding:6px 4px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(min-width:601px){.br,.eixo{grid-template-columns:300px minmax(0,1fr) 48px}}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.mini div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.mini b{display:block;font:700 28px/1 var(--display)}
+.mini span{font-size:13px;color:var(--muted)}
+.seg{display:inline-block;height:10px;border-radius:2px;vertical-align:middle}
+.nota{color:var(--muted);font-size:14px;max-width:80ch}
+.texto p{max-width:80ch}
+.camp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:18px}
+.camp>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.camp b{display:block;font:700 30px/1 var(--display)}
+.camp .c{font:700 22px/1.1 var(--display);color:var(--accent);margin-top:6px}
+.camp span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.camp .cor{color:var(--warn)}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
+  <h1 id="manchete">Brasileirão Feminino</h1>
+  <p>Todas as temporadas da Série A1 feminina de 2016 a 2026: campeões, classificação, tabela geral e artilheiras. E uma comparação com a Série A masculina dos mesmos anos, para medir o quanto a liga é desigual.</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Campeões</h2>
+  <p class="intro">Final de cada temporada. Em 2018 e 2019 a fase final não está na API; o campeão vem da CBF.</p>
+  <div class="camp" id="campeoes"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Uma liga mais desigual que a masculina</h2>
+  <p class="intro">Só jogos de fase de liga (sem mata-mata), feminino contra a Série A masculina do mesmo ano. Equilíbrio é a razão de Noll-Scully: quanto os pontos por jogo variam entre os times, comparado com uma liga de times iguais (1 = todos iguais; quanto maior, mais desigual). "4 primeiros contra o resto" é o aproveitamento dos quatro melhores da fase de liga nos jogos contra os outros times.</p>
+  <div class="scroll"><table id="anos"></table></div>
+  <p class="nota" id="leitura-anos"></p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Classificação</h2>
+  <p class="intro">Fase de liga de cada temporada. De 2016 a 2018 a primeira fase foi em grupos; aqui os grupos aparecem juntos.</p>
+  <div class="filtros"><select id="f-ano-c"></select><span class="contagem" id="contagem-c"></span></div>
+  <div class="scroll"><table id="classif"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Tabela geral 2016-2026</h2>
+  <p class="intro">Todos os jogos, incluindo o mata-mata.</p>
+  <div class="scroll"><table id="geral"></table></div>
+  <button class="mais" id="mais-g">Mostrar todos</button>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Artilheiras</h2>
+  <p class="intro">Gols, jogos e minutos de cada jogadora, contados a partir das escalações e dos eventos de cada partida (2019 a 2026). Gols por 90 minutos só para quem jogou pelo menos 450 minutos. A API não registra assistências nesta liga.</p>
+  <div class="filtros"><select id="f-ano-j"></select><input id="f-busca" placeholder="Buscar jogadora ou time"><span class="contagem" id="contagem-j"></span></div>
+  <p class="nota" id="aviso-j"></p>
+  <div class="scroll"><table id="jog"></table></div>
+  <button class="mais" id="mais-j">Mostrar mais</button>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap texto">
+  <h2>Como funciona</h2>
+  <p><b>Dados.</b> API-Football, liga 74 (Série A1 feminina). Jogos e placares desde 2016; escalações, gols, cartões e substituições por jogo desde 2019. A API não tem estatística por jogadora em cada jogo, nota nem assistências nesta liga. Em 2019 faltam escalações de <span id="sem19"></span> jogos e em 2025 de <span id="sem25"></span>; nesses anos, jogos e minutos das jogadoras ficam incompletos, mas os gols estão quase todos.</p>
+  <p><b>Minutos.</b> Titular joga do início até ser substituída ou expulsa; reserva, da entrada até o fim. Acréscimos não contam.</p>
+  <p><b>Equilíbrio.</b> Razão de Noll-Scully: desvio-padrão dos pontos por jogo dos times, dividido pelo desvio que uma liga de times iguais teria com o mesmo calendário e as mesmas frequências de vitória do mandante, empate e vitória do visitante (simulado 400 vezes). Mede o quanto os resultados se afastam do acaso. A Série A masculina entra como régua.</p>
+  <p class="nota">Código e método: <a href="https://github.com/1921riuler/base-futebol-br/tree/main/analises/feminino">base-futebol-br/analises/feminino</a>.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Dados: API-Football. <a href="https://1921riuler.github.io/">Outros projetos</a>.</div>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 0) => v == null ? '–' : (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (v, d = 0) => v == null ? '–' : num(v * 100, d) + '%';
+const sg = v => (v > 0 ? '+' : '') + num(v);
+const dataBR = s => s ? s.split('-').reverse().join('/') : '';
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let D, mostrarJ = 30, todosG = false;
+
+function cabecalho() {
+  const C = D.campeoes.filter(c => c.campeao), cont = {};
+  C.forEach(c => cont[c.campeao] = (cont[c.campeao] || 0) + 1);
+  const [lider, nl] = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
+  const ult = C[C.length - 1];
+  const F = D.anos.filter(a => a.feminino && a.masculino);
+  const med = (k, s) => F.reduce((t, a) => t + a[s][k], 0) / F.length;
+  const conc = D.concentracao.filter(c => c.masc_aproveitamento_top4 != null);
+  const top = conc.reduce((t, c) => t + c.aproveitamento_top4, 0) / conc.length, topM = conc.reduce((t, c) => t + c.masc_aproveitamento_top4, 0) / conc.length;
+  $('atualizado').textContent = 'Atualizado em ' + dataBR(D.atualizado);
+  $('manchete').textContent = ult.campeao !== lider
+    ? `O ${lider} ganhou ${nl} dos ${C.length} Brasileirões femininos, até o ${ult.campeao} quebrar a sequência em ${ult.ano}`
+    : `O ${lider} ganhou ${nl} dos ${C.length} Brasileirões femininos`;
+  $('kpis').innerHTML = [
+    [nl + ' de ' + C.length, `títulos do ${lider} de 2016 a ${ult.ano}`],
+    [pct(med('goleadas', 'feminino')) + ' × ' + pct(med('goleadas', 'masculino')), 'jogos decididos por 4 gols ou mais, feminino × masculino'],
+    [pct(top) + ' × ' + pct(topM), 'aproveitamento dos 4 primeiros contra o resto, feminino × masculino'],
+    [num(med('gols_jogo', 'feminino'), 1) + ' × ' + num(med('gols_jogo', 'masculino'), 1), 'gols por jogo, feminino × masculino'],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+function campeoes() {
+  $('campeoes').innerHTML = D.campeoes.slice().reverse().map(c => `<div><b>${c.ano}</b><div class="c">${esc(c.campeao || '–')}</div>
+    <span>vice: ${esc(c.vice || '–')}</span><span>${c.placar ? esc(c.placar) : '<i>' + esc(c.fonte) + '</i>'}</span></div>`).join('');
+}
+
+function anos() {
+  const conc = Object.fromEntries(D.concentracao.map(c => [c.ano, c]));
+  $('anos').innerHTML = '<tr><th class="e">Ano</th><th>Times</th><th>Jogos</th><th>Gols por jogo</th><th>Vitória do mandante</th><th>Goleadas (4+)</th><th>Equilíbrio</th><th>4 primeiros contra o resto</th></tr>' +
+    D.anos.slice().reverse().map(a => { const f = a.feminino, m = a.masculino, c = conc[a.ano] || {};
+      const par = (x, y, fmt) => `${fmt(x)} <small>${y == null ? '' : '× ' + fmt(y)}</small>`;
+      return `<tr><td class="e">${a.ano}</td><td>${f.times}</td><td>${f.jogos}</td><td>${par(f.gols_jogo, m && m.gols_jogo, v => num(v, 2))}</td>
+        <td>${par(f.casa, m && m.casa, v => pct(v))}</td><td>${par(f.goleadas, m && m.goleadas, v => pct(v))}</td>
+        <td>${par(f.noll_scully, m && m.noll_scully, v => num(v, 2))}</td><td>${par(c.aproveitamento_top4, c.masc_aproveitamento_top4, v => pct(v))}</td></tr>`; }).join('');
+  const F = D.anos.filter(a => a.feminino && a.masculino), n = F.length;
+  const ns = F.reduce((t, a) => t + a.feminino.noll_scully, 0) / n, nsM = F.reduce((t, a) => t + a.masculino.noll_scully, 0) / n;
+  const c26 = D.concentracao[D.concentracao.length - 1];
+  $('leitura-anos').textContent = `Em cada célula, o número maior é o feminino e o pequeno, o masculino do mesmo ano. A liga feminina tem mais gols e muito mais goleadas, e os quatro primeiros ganham bem mais dos outros. O equilíbrio medido em pontos (${num(ns, 2)} contra ${num(nsM, 2)} em média) mostra a mesma coisa, com diferença menor: no masculino, a tabela também se espalha bastante. Em ${c26.ano}, com 18 times, os quatro primeiros fizeram ${pct(c26.aproveitamento_top4)} dos pontos contra o resto, o menor valor da série.`;
+}
+
+function classif() {
+  const ano = $('f-ano-c').value, L = D.classificacao[ano] || [];
+  const camp = D.campeoes.find(c => c.ano === +ano);
+  $('contagem-c').textContent = camp && camp.campeao ? `Campeão: ${camp.campeao}` : '';
+  $('classif').innerHTML = '<tr><th class="e">#</th><th class="e">Time</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>Aproveitamento</th></tr>' +
+    L.map((r, i) => `<tr${camp && camp.campeao === r.time ? ' class="br-br"' : ''}><td class="e">${i + 1}</td><td class="e">${esc(r.time)}</td><td><b>${r.pts}</b></td><td>${r.j}</td><td>${r.v}</td><td>${r.e}</td><td>${r.d}</td><td>${r.gp}</td><td>${r.gc}</td><td>${sg(r.sg)}</td><td>${pct(r.aproveitamento)}</td></tr>`).join('');
+}
+
+function geral() {
+  const L = todosG ? D.geral : D.geral.slice(0, 20);
+  $('geral').innerHTML = '<tr><th class="e">#</th><th class="e">Time</th><th>Títulos</th><th>Temporadas</th><th>Pts</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Aproveitamento</th></tr>' +
+    L.map((r, i) => `<tr><td class="e">${i + 1}</td><td class="e">${esc(r.time)}</td><td>${r.titulos || ''}</td><td>${r.temporadas}</td><td><b>${r.pts}</b></td><td>${r.j}</td><td>${r.v}</td><td>${r.e}</td><td>${r.d}</td><td>${sg(r.sg)}</td><td>${pct(r.aproveitamento)}</td></tr>`).join('');
+  $('mais-g').style.display = todosG ? 'none' : '';
+}
+
+function jogadoras() {
+  const v = $('f-ano-j').value, q = norm($('f-busca').value.trim());
+  let L;
+  if (v === 'hist') {
+    L = D.historico.map(h => ({jogadora: h.jogadora, time: h.times, jogos: h.jogos, minutos: h.minutos, gols: h.gols, temporadas: h.temporadas}));
+    $('aviso-j').textContent = 'Somando 2019 a 2026. Só jogadoras com 10 gols ou mais.';
+  } else {
+    L = D.jogadoras.filter(x => x.ano === +v && (x.gols > 0 || x.minutos >= 450));
+    const cob = D.cobertura.find(c => c.ano === +v);
+    $('aviso-j').textContent = cob && cob.sem_escalacao > 5 ? `Em ${v} faltam as escalações de ${cob.sem_escalacao} dos ${cob.jogos} jogos: jogos e minutos estão incompletos.` : '';
+  }
+  if (q) L = L.filter(x => norm(x.jogadora + ' ' + x.time).includes(q));
+  L.sort((a, b) => b.gols - a.gols || a.minutos - b.minutos);
+  $('contagem-j').textContent = `${num(L.length)} jogadoras`;
+  const hist = v === 'hist';
+  $('jog').innerHTML = `<tr><th class="e">#</th><th class="e">Jogadora</th><th class="e">Time</th><th>Gols</th>${hist ? '<th>Temporadas</th>' : '<th>Pênaltis</th>'}<th>Jogos</th>${hist ? '' : '<th>Titular</th>'}<th>Minutos</th><th>Gols por 90</th></tr>` +
+    L.slice(0, mostrarJ).map((x, i) => `<tr><td class="e">${i + 1}</td><td class="e">${esc(x.jogadora)}</td><td class="e"><small>${esc(x.time)}</small></td><td><b>${x.gols}</b></td>
+      ${hist ? `<td>${x.temporadas}</td>` : `<td>${x.penaltis || ''}</td>`}<td>${x.jogos}</td>${hist ? '' : `<td>${x.titular}</td>`}<td>${num(x.minutos)}</td><td>${x.minutos >= 450 ? num(x.gols / x.minutos * 90, 2) : '–'}</td></tr>`).join('');
+  $('mais-j').style.display = L.length > mostrarJ ? '' : 'none';
+}
+
+fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  D = d;
+  const anosC = Object.keys(D.classificacao).sort((a, b) => b - a);
+  $('f-ano-c').innerHTML = anosC.map(a => `<option>${a}</option>`).join('');
+  const anosJ = [...new Set(D.jogadoras.map(x => x.ano))].sort((a, b) => b - a);
+  $('f-ano-j').innerHTML = anosJ.map(a => `<option value="${a}">${a}</option>`).join('') + '<option value="hist">2019-2026 (histórico)</option>';
+  const cob = Object.fromEntries(D.cobertura.map(c => [c.ano, c]));
+  $('sem19').textContent = cob[2019] ? cob[2019].sem_escalacao : '–';
+  $('sem25').textContent = cob[2025] ? cob[2025].sem_escalacao : '–';
+  $('f-ano-c').addEventListener('change', classif);
+  $('f-ano-j').addEventListener('change', () => { mostrarJ = 30; jogadoras(); });
+  $('f-busca').addEventListener('input', () => { mostrarJ = 30; jogadoras(); });
+  $('mais-j').addEventListener('click', () => { mostrarJ += 50; jogadoras(); });
+  $('mais-g').addEventListener('click', () => { todosG = true; geral(); });
+  cabecalho(); campeoes(); anos(); classif(); geral(); jogadoras();
+});
+</script>
+<script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
